@@ -1,6 +1,6 @@
-
-streamlit
-numpy==1.26.4
-opencv-python-headless==4.10.0.84
-mediapipe==0.10.21
-
+streamlit>=1.40,<2
+streamlit-webrtc>=0.47
+mediapipe>=0.10.14
+opencv-python-headless>=4.10
+av>=12
+numpy>=1.26
