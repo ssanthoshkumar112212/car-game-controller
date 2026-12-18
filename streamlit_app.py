@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import math
 import tempfile
 import time
 from pathlib import Path
@@ -10,31 +9,32 @@ import av
 import cv2
 import mediapipe as mp
 import streamlit as st
-from streamlit_webrtc import VideoProcessorBase, WebRtcMode, webrtc_streamer
+from streamlit_webrtc import WebRtcMode, VideoProcessorBase, webrtc_streamer
 
 
 st.set_page_config(
-    page_title="Gesture Racer – Hand Detection",
-    page_icon="✋",
+    page_title="Gesture Racer | Motion Control",
+    page_icon="🏎️",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
-st.title("✋ Gesture Racer – Hand Detection")
-st.caption(
-    "Cloud dashboard for webcam hand detection. Windows keyboard and game controls "
-    "remain in your local gesture_racer_gui.py application."
-)
+# --------------------------- Styling -----------------------------------------
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-MODEL_PATH = Path(__file__).with_name("gesture_recognizer.task")
-
-
-def count_fingers(hand_landmarks, handedness: str) -> int:
-    """Estimate raised fingers from MediaPipe hand landmarks."""
-    count = 0
-
-    # For the four non-thumb fingers, the fingertip is usually above the PIP joint.
-    for tip_id, pip_id in ((8, 6), (12, 10), (16, 14), (20, 18)):
-        if hand_landmarks[tip_id].y < hand_landmarks[pip_id].y:
-            count += 1
-
-    # Thumb direction depends on which hand MediaPipe identifies.
+    html, body, [data-testid="stAppViewContainer"] {
+        background: #080d19;
+        color: #edf4ff;
+        font-family: 'Inter', sans-serif;
+    }
+    [data-testid="stHeader"] { background: transparent; }
+    [data-testid="stToolbar"] { right: 1rem; }
+    .block-container {
+        max-width: 1600px;
+        padding: 1.4rem 1.6rem 2rem 1.6rem;
+    }
+    .hero {
+        display:flex; align-items:center; justify-content:space-between;
